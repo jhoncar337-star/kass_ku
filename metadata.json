@@ -1,0 +1,8 @@
+{
+  "name": "UANG KAS SRS",
+  "description": "Aplikasi pengelolaan uang kas komunitas Siliwangi Riders Squad berbasis Google Sheets dan Apps Script.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Community treasury workspace and settings owned by an authenticated treasurer.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "communityName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "communityTagline": { "type": "string", "maxLength": 160 },
+        "logoUrl": { "type": "string", "maxLength": 400000 },
+        "themePresetId": { "type": "string", "maxLength": 40 },
+        "customAccentHex": { "type": "string", "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "darkMode": { "type": "boolean" },
+        "monthlyDueAmount": { "type": "number" },
+        "googleSheetId": { "type": "string", "maxLength": 200 },
+        "appsScriptUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "communityName",
+        "communityTagline",
+        "logoUrl",
+        "themePresetId",
+        "customAccentHex",
+        "darkMode",
+        "monthlyDueAmount",
+        "googleSheetId",
+        "appsScriptUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "Community member profile containing name, portrait, address, and WhatsApp contact.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 400000 },
+        "address": { "type": "string", "maxLength": 300 },
+        "whatsapp": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "role": { "type": "string", "maxLength": 80 },
+        "joinedAt": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "photoUrl",
+        "address",
+        "whatsapp",
+        "role",
+        "joinedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CashTransaction": {
+      "title": "CashTransaction",
+      "description": "Detailed income or expense ledger entry in the cashbook.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "time": { "type": "string", "maxLength": 10 },
+        "refNo": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "category": { "type": "string", "maxLength": 80 },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "paymentMethod": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["masuk", "keluar"], "maxLength": 10 },
+        "amount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "date",
+        "time",
+        "refNo",
+        "description",
+        "category",
+        "memberId",
+        "memberName",
+        "paymentMethod",
+        "type",
+        "amount",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyDuePayment": {
+      "title": "MonthlyDuePayment",
+      "description": "Monthly member dues record (Jan-Dec) linked to an official receipt.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "year": { "type": "number" },
+        "month": { "type": "number" },
+        "amount": { "type": "number" },
+        "paidAt": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "paymentMethod": { "type": "string", "maxLength": 80 },
+        "receiptNo": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "transactionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "memberId",
+        "year",
+        "month",
+        "amount",
+        "paidAt",
+        "paymentMethod",
+        "receiptNo",
+        "transactionId",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BankAccount": {
+      "title": "BankAccount",
+      "description": "Bank or e-wallet account used for receiving community cash contributions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["bank", "ewallet"], "maxLength": 16 },
+        "providerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "accountNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "accountHolder": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "kind",
+        "providerName",
+        "accountNumber",
+        "accountHolder",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Root treasury workspace & community settings per owner."
+    },
+    "/workspaces/{workspaceId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Community member profiles."
+    },
+    "/workspaces/{workspaceId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/CashTransaction" },
+      "description": "Cashbook income and expense transactions."
+    },
+    "/workspaces/{workspaceId}/dues/{dueId}": {
+      "schema": { "$ref": "#/entities/MonthlyDuePayment" },
+      "description": "Monthly member dues payments (January to December)."
+    },
+    "/workspaces/{workspaceId}/bankAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/BankAccount" },
+      "description": "Registered bank and e-wallet accounts."
+    }
+  }
+}
